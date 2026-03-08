@@ -1,4 +1,4 @@
 <p align="center">
-  <img src="documentation/logo.png" width="100">
+  <img src="documentation\design\logo.png" width="100">
 </p>
 
