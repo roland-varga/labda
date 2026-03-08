@@ -12,8 +12,33 @@ namespace Labda.Interpreter {
 
         static Expression EvaluateApplication(Application app) {
             var lhs = Evaluate(app.Function);
-            if (lhs is Lambda lambda) return Apply(lambda, app.Argument);
+            if (lhs is Lambda lambda) {
+                var applied = Apply(lambda, app.Argument);
+                return Evaluate(applied);
+            }
             else return new Application(lhs, Evaluate(app.Argument));
+        }
+
+        public static Expression Step(Expression expr) {
+            return expr switch {
+                Variable v => v,
+                Lambda l => l,
+                Application a => StepApplication(a),
+                _ => throw new NotImplementedException()
+            };
+        }
+
+        static Expression StepApplication(Application app) {
+            if (app.Function is Lambda lambda) {
+                // Do one beta-reduction
+                return Apply(lambda, app.Argument);
+            }
+            else if (app.Function is Application fa) {
+                return new Application(Step(app.Function), app.Argument);
+            }
+            else {
+                return new Application(app.Function, Step(app.Argument));
+            }
         }
 
         static Expression Apply(Lambda lambda, Expression value) {
