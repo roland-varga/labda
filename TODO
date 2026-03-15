@@ -1,5 +1,8 @@
-[] repl,
-[] lexer,
 [] tracer,
-[] call-by-value,
-[] safe substitution (no variable capture)
+[] lexer,
+[] repl,
+[] importing and @base,
+[] Contains is okay for now, but it actually checks occurrence, not free variables. It may cause extra alpha-renaming, but it won't break correctness.
+[x] binding,
+[x] call-by-value,
+[x] safe substitution (no variable capture)

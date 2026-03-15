@@ -7,26 +7,20 @@ namespace Labda {
     public static class Labda {
         public static void Main(string[] args) {
             
-            // basic testcase
-            // Expression expr =
-            //     new Application(
-            //         new Lambda("x", new Application(
-            //             new Variable("x"),
-            //             new Variable("x")
-            //         )),
-            //         new Variable("y")
-            //     );
+            var env = new Interpreter.Environment();
 
-            // Omega Combinator
-            // Ω = (λx. x x) (λx. x x)
-            Expression expr =
+            env.Define("omega",
                 new Application(
-                    new Lambda("x", new Application( new Variable("x"), new Variable("x"))),
-                    new Lambda("x", new Application( new Variable("x"), new Variable("x")))
-                );
-            
-            for (int i = 0; i < 10; i++) {
-                expr = Evaluator.Step(expr);
+                    new Lambda("x", new Application(new Variable("x"), new Variable("x"))),
+                    new Lambda("x", new Application(new Variable("x"), new Variable("x")))
+                )
+            );
+
+            Expression expr = new Variable("omega");
+
+            for (int i = 0; i < 10; i++)
+            {
+                expr = Evaluator.Step(expr, env);
                 Console.WriteLine(ExpressionPrinter.Print(expr));
             }
             
