@@ -2,3 +2,10 @@
 $x.x # or the dollar symbol
 
 (($x.x) y)
+
+binding:
+I := $x.x
+
+importing 'code'
+@base -> base library
+@/C:/dir/dir/something.labda
